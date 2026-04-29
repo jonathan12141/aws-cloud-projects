@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Serverless Contact Form</title>
+</head>
+<body>
+  <h1>Contact Form</h1>
+
+  <form id="contactForm">
+    <input id="name" placeholder="Name" required />
+    <input id="email" placeholder="Email" required />
+    <textarea id="message" placeholder="Message" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const API_URL = "PASTE_API_GATEWAY_URL_HERE";
+
+    document.getElementById("contactForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const payload = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+      };
+
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      document.getElementById("status").textContent = data.message || data.error;
+    });
+  </script>
+</body>
+</html>
